@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sean Dalaguit P Dalaguit - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 transition-colors duration-300">
+  <!-- Navigation -->
+  <nav class="bg-blue-600 text-white p-4 sticky top-0 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">Sean Dalaguit P Dalaguit</h1>
+      <div class="flex items-center space-x-6">
+        <ul class="flex space-x-6">
+          <li><a href="#about" class="hover:text-blue-200">About</a></li>
+          <li><a href="#skills" class="hover:text-blue-200">Skills</a></li>
+          <li><a href="#contact" class="hover:text-blue-200">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 focus:outline-none">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path id="theme-icon" d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Profile Picture -->
+  <section class="bg-blue-50 py-16">
+    <div class="container mx-auto text-center">
+      <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-gray-200">
+        <!-- Placeholder for profile picture -->
+        <img src="1.jpg" alt="Sean Dalaguit Profile Picture" class="w-full h-full object-cover">
+      </div>
+      <h2 class="text-3xl font-bold mb-2">Sean Dalaguit P Dalaguit</h2>
+      <p class="text-lg text-gray-600">Computer Science Student & Developer</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-center flex-1">About Me</h2>
+        <button id="edit-about" class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none">Edit</button>
+      </div>
+      <p id="about-content" class="text-lg text-gray-700 max-w-2xl mx-auto">
+        Hi, I'm Sean Dalaguit P Dalaguit, a 22-year-old BS Computer Science student passionate about technology and innovation. I specialize in creating engaging web applications, developing games, managing databases with SQL, and exploring cybersecurity to build secure systems. I'm eager to apply my skills to real-world projects and continue learning in the ever-evolving tech landscape.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="bg-blue-50 py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6 text-center">Skills</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <h3 class="text-xl font-semibold mb-2">SQL</h3>
+          <p class="text-gray-600">Proficient in designing and querying relational databases.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <h3 class="text-xl font-semibold mb-2">Game Development</h3>
+          <p class="text-gray-600">Experienced in creating engaging games with modern tools.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <h3 class="text-xl font-semibold mb-2">Web Applications</h3>
+          <p class="text-gray-600">Skilled in building responsive and dynamic web apps.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <h3 class="text-xl font-semibold mb-2">Cybersecurity</h3>
+          <p class="text-gray-600">Knowledgeable in securing systems and identifying vulnerabilities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6 text-center">Get in Touch</h2>
+      <div class="max-w-md mx-auto">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <p class="text-gray-600 mb-4">Feel free to reach out for collaborations or inquiries!</p>
+          <div class="space-y-4">
+            <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <textarea placeholder="Your Message" rows="4" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+            <button class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-600 text-white py-4">
+    <div class="container mx-auto text-center">
+      <p>&copy; 2025 Sean Dalaguit P Dalaguit. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Toggle Functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const body = document.body;
+
+    // Check for saved theme preference or default to light
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      body.classList.add('dark');
+      themeIcon.setAttribute('d', 'M2 10a8 8 0 018-8 8 8 0 018 8 8 8 0 01-8 8 8 8 0 01-8-8z');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      const isDark = body.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeIcon.setAttribute('d', isDark 
+        ? 'M2 10a8 8 0 018-8 8 8 0 018 8 8 8 0 01-8 8 8 8 0 01-8-8z' // Sun icon
+        : 'M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z' // Moon icon
+      );
+    });
+
+    // Editable About Section
+    const editButton = document.getElementById('edit-about');
+    const aboutContent = document.getElementById('about-content');
+    let isEditing = false;
+
+    editButton.addEventListener('click', () => {
+      if (!isEditing) {
+        // Enter edit mode
+        aboutContent.setAttribute('contenteditable', 'true');
+        aboutContent.classList.add('border', 'border-blue-400', 'p-2', 'rounded-lg');
+        editButton.textContent = 'Save';
+        aboutContent.focus();
+        isEditing = true;
+      } else {
+        // Save and exit edit mode
+        aboutContent.removeAttribute('contenteditable');
+        aboutContent.classList.remove('border', 'border-blue-400', 'p-2', 'rounded-lg');
+        editButton.textContent = 'Edit';
+        isEditing = false;
+        // Optionally, save the content to localStorage or a server here
+        localStorage.setItem('aboutContent', aboutContent.textContent);
+      }
+    });
+
+    // Load saved about content if available
+    const savedContent = localStorage.getItem('aboutContent');
+    if (savedContent) {
+      aboutContent.textContent = savedContent;
+    }
+  </script>
+
+  <style>
+    /* Dark Mode Styles */
+    .dark {
+      background-color: #1f2937;
+      color: #e5e7eb;
+    }
+    .dark .bg-gray-100 {
+      background-color: #1f2937;
+    }
+    .dark .bg-blue-50 {
+      background-color: #374151;
+    }
+    .dark .bg-white {
+      background-color: #4b5563;
+    }
+    .dark .text-gray-600 {
+      color: #d1d5db;
+    }
+    .dark .text-gray-700 {
+      color: #e5e7eb;
+    }
+    .dark .bg-blue-600 {
+      background-color: #1e40af;
+    }
+    .dark .border {
+      border-color: #6b7280;
+    }
+    .dark .focus:ring-blue-400 {
+      --tw-ring-color: #60a5fa;
+    }
+  </style>
